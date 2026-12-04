@@ -14,6 +14,7 @@ I build things that run and report the numbers they produce: automation for apps
 
 I take contract work, scoped and priced up front, with something running at the end of the first week:
 
+- **Adapt a business system to your company** — nine in-house bases (orders, inventory, CRM, AI-OCR, attendance, booking, production, knowledge, quotes), designed from 3,013 public requests by Japanese SMEs, reshaped to your forms and steps. 4–8 weeks.
 - **Wire a web app that has no API into your tools** — a CLI and HTTP API (MCP if you need it) that drive a real Chrome over CDP. 2–3 weeks.
 - **Break your autonomous system on purpose** — fault scenarios in SITL, repeated runs on a fresh simulator, a judge that reads pass/fail from the flight log, one command to reproduce. 3–4 weeks.
 - **Turn your logs into one page that settles the question** — rebuilt from the raw data by one command, every figure linked to its source. 1–2 weeks.
