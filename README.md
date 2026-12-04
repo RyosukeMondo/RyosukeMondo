@@ -8,7 +8,18 @@ All numbers come from drone/README.md (RESULTS block). Re-check before publishin
 
 # Ryosuke Mondo
 
-**Now:** Head of DX & IT at Fab Forward (Sakai, Osaka). 16 years in the field — 6 as a systems engineer, 2 in field service, 8 in IT consulting. I change how work is put together, with visualization and autonomous systems, and I show it with things that run and numbers they produce.
+I build things that run and report the numbers they produce: automation for apps that have no API, fault tests for autonomous systems, and pages that turn logs into a verdict. 16 years in the field — 6 as a systems engineer, 2 in field service, 8 in IT consulting; now Head of DX & IT at Fab Forward (Sakai, Osaka).
+
+## Work with me
+
+I take contract work, scoped and priced up front, with something running at the end of the first week:
+
+- **Wire a web app that has no API into your tools** — a CLI and HTTP API (MCP if you need it) that drive a real Chrome over CDP. 2–3 weeks.
+- **Break your autonomous system on purpose** — fault scenarios in SITL, repeated runs on a fresh simulator, a judge that reads pass/fail from the flight log, one command to reproduce. 3–4 weeks.
+- **Turn your logs into one page that settles the question** — rebuilt from the raw data by one command, every figure linked to its source. 1–2 weeks.
+
+Scope, deliverables and a fixed price on one page within 3 business days of a free 30-minute call.
+**[Ask about a project](https://ryosukemondo.github.io/?from=gh-readme#contact)** (page in Japanese; English is fine)
 
 ## What I build
 
@@ -24,7 +35,7 @@ All numbers come from drone/README.md (RESULTS block). Re-check before publishin
 A MAVSDK offboard companion, PX4 v1.17.0 SITL with Gazebo Harmonic in Docker, a harness that breaks the companion in 10 ways mid-flight, and a judge that reads the verdict out of PX4's own ULog. 10 scenarios × 3 runs = 30 runs, fresh SITL each time, CI weekly.
 
 - Companion process killed (`process_kill`) → PX4 leaves offboard in about 1.0 s (0.99–1.08 s).
-- Companion frozen while MAVSDK keeps streaming the last setpoint → PX4 never notices; drift is over 50 m (up to 50.5 m) when observation ends, and still growing.
+- Companion frozen while MAVSDK keeps streaming the last setpoint → PX4 stays in offboard and keeps flying it; drift is over 50 m (up to 50.5 m) when observation ends, and still growing.
 - An external supervisor turns *frozen* into *silent*, and the same harness measures that fix.
 
 Limits: simulation only (SITL), not yet on hardware; one flight plan, one speed, one fault instant per scenario.
@@ -43,10 +54,7 @@ Also: [FluentPDF](https://github.com/RyosukeMondo/FluentPDF) (WinUI 3 PDF app) �
 
 ## How I run my own machines
 
-Two private repos keep several Linux machines and their projects working as one system. The code is private; the design is not.
-
-- **`fleet`** — one ledger of projects for all machines. A project is entered before its folder exists, so every machine agrees on what lives where. Projects reach each other only by name — a service at `http://NAME.local`, a shared tool from `PATH` — never by `localhost:PORT` or another repo's path, so any project can move to another machine. `fleet services --tight` lists every reference that would break on a move, and a change that adds one isn't finished.
-- **`secrets`** — every key and login in one vault, age-encrypted per machine, read with `secret get NAME` or `secret exec NAME -- CMD`. Nothing in plaintext files; `fleet keys` fails while anything still is.
+Several Linux machines run as one system: every project can move to another machine and keep working, and no key lives in a plaintext file. The code is private.
 
 ## Writing
 
@@ -56,6 +64,5 @@ Two private repos keep several Linux machines and their projects working as one 
 
 ## Contact
 
-LinkedIn message or X DM. Happy to talk about autonomous systems, robotics software and DX work.
+For work: [the form on ryosukemondo.github.io](https://ryosukemondo.github.io/?from=gh-readme#contact). Otherwise LinkedIn message or X DM.
 
-<sub>Interests outside work: Web3, generative AI for art, text and music.</sub>
